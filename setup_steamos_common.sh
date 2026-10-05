@@ -30,7 +30,7 @@ steamos_init() {
     fi
     eval "$("$BREW" shellenv bash)"
     # Require bottles so a missing package cannot trigger a build against SteamOS headers.
-    "$BREW" install --force-bottle "$1" bat fzf htop lsd ncdu neovim prettyping starship tmux zoxide
+    "$BREW" install --force-bottle "$1" htop lsd ncdu neovim prettyping starship tmux zoxide
 }
 
 # Preserve files, directories, and dangling symlinks; repeated runs keep valid links.

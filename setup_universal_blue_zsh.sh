@@ -29,9 +29,6 @@ install_if_missing() {
 # install zsh
 install_if_missing zsh
 
-# install thefuck
-install_if_missing thefuck
-
 # install lsd
 install_if_missing lsd
 

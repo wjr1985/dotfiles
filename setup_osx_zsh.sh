@@ -10,7 +10,7 @@ if ! command -v brew &>/dev/null; then
 fi
 
 # install packages via brew (idempotent — skips already installed)
-brew install zsh bat htop lsd ncdu neovim prettyping starship thefuck tmux zoxide
+brew install zsh bat htop lsd ncdu neovim prettyping starship tmux zoxide
 brew install --cask font-meslo-lg-nerd-font
 
 # install oh-my-zsh (skip if already installed)

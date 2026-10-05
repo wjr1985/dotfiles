@@ -5,7 +5,7 @@ set -e
 DOTFILES_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 # install required packages in one go (sorted alphabetically)
-sudo pacman --noconfirm --needed -S htop lsd ncdu nvim prettyping starship thefuck tmux ttf-meslo-nerd zoxide zsh
+sudo pacman --noconfirm --needed -S htop lsd ncdu nvim prettyping starship tmux ttf-meslo-nerd zoxide zsh
 
 # install oh-my-zsh (skip if already installed)
 if [ ! -d "$HOME/.oh-my-zsh" ]; then

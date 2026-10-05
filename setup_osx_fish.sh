@@ -6,7 +6,7 @@ set -e
 brew install fish
 
 # install other tools via brew
-brew install bat htop lsd ncdu neovim prettyping starship thefuck tmux zoxide
+brew install bat htop lsd ncdu neovim prettyping starship tmux zoxide
 
 # install fisher (fish plugin manager)
 fish -c "curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher install jorgebucaran/fisher"

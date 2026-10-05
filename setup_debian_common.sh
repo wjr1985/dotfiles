@@ -5,7 +5,7 @@ set -e
 # install required packages from apt (sorted alphabetically)
 # callers pass their shell package as an argument
 sudo apt-get update
-sudo apt-get install -y ca-certificates curl fontconfig git htop lsd ncdu thefuck tmux unzip wget zoxide "$@"
+sudo apt-get install -y ca-certificates curl fontconfig git htop lsd ncdu tmux unzip wget zoxide "$@"
 
 # use temporary downloads so reruns do not leave numbered files behind
 SETUP_TMP_DIR="$(mktemp -d)"

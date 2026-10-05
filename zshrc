@@ -175,10 +175,6 @@ alias g='git'
 unsetopt auto_name_dirs
 
 export EDITOR=vim
-which thefuck 2>/dev/null 1>/dev/null
-if [ $? -eq 0 ]; then
-  eval $(thefuck --alias)
-fi
 
 unsetopt nomatch
 
