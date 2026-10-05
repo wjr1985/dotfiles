@@ -1,0 +1,5 @@
+#!/bin/bash
+# Keep the server alive when SteamOS cleans up the bootstrap SSH session.
+# A user scope preserves SSH's environment and the Mosh startup output.
+exec /usr/bin/systemd-run --user --scope --quiet -- \
+    /home/linuxbrew/.linuxbrew/bin/mosh-server "$@"
