@@ -7,13 +7,18 @@ DOTFILES_DIR="$(cd "$(dirname "$0")" && pwd)"
 # install required packages in one go (sorted alphabetically)
 sudo pacman --noconfirm --needed -S htop lsd ncdu nvim prettyping starship tmux ttf-meslo-nerd zoxide zsh
 
+# Pin oh-my-zsh to the paths zshrc uses. A ZSH inherited from another zsh
+# config (CachyOS exports ZSH=/usr/share/oh-my-zsh) makes the installer abort,
+# and an inherited ZSH_CUSTOM would put plugins where zshrc never looks.
+export ZSH="$HOME/.oh-my-zsh"
+export ZSH_CUSTOM="$ZSH/custom"
+
 # install oh-my-zsh (skip if already installed)
-if [ ! -d "$HOME/.oh-my-zsh" ]; then
+if [ ! -d "$ZSH" ]; then
     KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
 fi
 
 # install zsh plugins (skip each if already cloned)
-ZSH_CUSTOM="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
 
 [ -d "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting" ] || \
     git clone https://github.com/zsh-users/zsh-syntax-highlighting.git "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting"
