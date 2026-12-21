@@ -7,14 +7,19 @@ DOTFILES_DIR="$(cd "$(dirname "$0")" && pwd)"
 # install shared tools and zsh
 bash "$DOTFILES_DIR/setup_debian_common.sh" zsh
 
-# install oh-my-zsh (skip if already installed)
-if [ ! -d "$HOME/.oh-my-zsh" ]; then
+# Pin oh-my-zsh to the paths zshrc uses. An inherited ZSH makes the installer
+# abort, and an inherited ZSH_CUSTOM would put plugins where zshrc never looks.
+export ZSH="$HOME/.oh-my-zsh"
+export ZSH_CUSTOM="$ZSH/custom"
+
+# install oh-my-zsh, the zsh plugin manager (skip if already installed)
+if [ ! -d "$ZSH" ]; then
     KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
 fi
 
 # install zsh plugins (skip each if already cloned)
-ZSH_CUSTOM="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
-
+# these give zsh the syntax highlighting, autosuggestions and lsd aliases
+# that fish has built in or gets from config.fish
 [ -d "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting" ] || \
     git clone https://github.com/zsh-users/zsh-syntax-highlighting.git "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting"
 
